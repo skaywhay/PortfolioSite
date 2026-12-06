@@ -169,7 +169,7 @@ The project is configured for Next.js static export (`output: 'export'`) and shi
 To test the static export locally for a project subpath:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/MyPortfolio NEXT_PUBLIC_SITE_URL=https://skaywhay.github.io/MyPortfolio npm run build
+NEXT_PUBLIC_BASE_PATH=/PortfolioSite NEXT_PUBLIC_SITE_URL=https://skaywhay.github.io/PortfolioSite npm run build
 ```
 
 The static site will be generated in the `out/` directory.

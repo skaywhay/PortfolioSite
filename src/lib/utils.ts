@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://skaywhay.github.io/MyPortfolio'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://skaywhay.github.io/PortfolioSite'
 ).replace(/\/$/, '')
 
 export function withBasePath(path: string): string {

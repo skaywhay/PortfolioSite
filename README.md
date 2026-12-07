@@ -4,12 +4,11 @@ Personal portfolio website built with Next.js 14, Tailwind CSS, and TypeScript. 
 
 ## Features
 
-- 🎨 **Dovetail-inspired dark design** — Clean, minimal aesthetic with blue accents
-- 📱 **Fully responsive** — Works beautifully on all devices
-- ⚡ **Fast & accessible** — Built with performance and accessibility in mind
+- 🎨 **Minimal editorial dark design** — Warm monochrome palette with restrained accents
+- 📱 **Fully responsive** — Works cleanly on desktop and mobile
+- ⚡ **Fast & accessible** — Static Next.js export with semantic HTML and keyboard support
 - 🔧 **Easy to extend** — Add new projects by editing a single data file
-- 🌙 **Dark mode by default** — Elegant dark theme with CSS variables
-- 🎭 **Smooth animations** — CSS + Framer Motion powered transitions
+- 🌙 **Dark mode by default** — CSS variables with `color-scheme: dark`
 
 ## Featured Projects
 
@@ -18,7 +17,6 @@ Personal portfolio website built with Next.js 14, Tailwind CSS, and TypeScript. 
 | **YT Deck** | Universal media downloader for 1800+ platforms (YouTube, VK, Rutube, TikTok, Twitch, etc.) with Material Design 3, byte-range trimming, and WebView2 desktop runtime | Python, Flask, yt-dlp, FFmpeg, Material Design 3, WebView2, JavaScript | [GitHub](https://github.com/skaywhay/ytapp) · [Releases](https://github.com/skaywhay/ytapp/releases) |
 | **Сферум.Ассистент** | School document automation with VK Mini App integration, server-side PDF generation (Form 095/u) with official stamps and qualified e-signatures, dynamic QR verification | React 19, TypeScript, FastAPI, Python, Docker, VK Bridge, ReportLab, SQLite | [GitHub](https://github.com/skaywhay/spherum-assistant) |
 | **Цифровой код: Навигатор IT-профессий** | Interactive career guidance platform for students with 6-step diagnostic quiz, gamification (XP, 8 simulators), Cyber-ID DevCard generator (Canvas), Web Audio API | HTML5, CSS3, Vanilla JS, Canvas API, Web Audio API, LocalStorage, SPA | [Live Demo](https://skaywhay.github.io/hakaton-cifrovoy-cod/) · [GitHub](https://github.com/skaywhay/hakaton-cifrovoy-cod) |
-| **Factory Game** | Real-time factory management simulation for NTO with production lines, energy management, assembly chains, inflation mechanics | Unity, C#, .NET, URP, GameDev, Simulation | [GitHub](https://github.com/skaywhay/FactoryGame) |
 
 ## Tech Stack
 
@@ -27,8 +25,7 @@ Personal portfolio website built with Next.js 14, Tailwind CSS, and TypeScript. 
 - **Styling**: Tailwind CSS
 - **Fonts**: Inter (UI) + JetBrains Mono (code)
 - **Icons**: Lucide React
-- **Animations**: CSS + Framer Motion
-- **Deployment**: Vercel (recommended) / GitHub Pages
+- **Deployment**: GitHub Pages (`output: 'export'`) / Vercel
 
 ## Getting Started
 
@@ -164,7 +161,6 @@ The project is configured for Next.js static export (`output: 'export'`) and shi
 
 1. Push the repository to GitHub (`main` or `master` branch)
 2. Open **Settings → Pages** and set **Source** to **GitHub Actions**
-3. (Optional) Add a repository variable `NEXT_PUBLIC_CONTACT_ENDPOINT` (e.g. Formspree or Web3Forms URL) in **Settings → Secrets and variables → Actions → Variables** if you want the contact form to submit via HTTP instead of opening a prefilled `mailto:` draft
 
 To test the static export locally for a project subpath:
 

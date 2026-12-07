@@ -1,13 +1,14 @@
 export const siteConfig = {
   name: 'SkyWhy',
   title: 'Fullstack Developer',
-  description: 'Building fast, accessible, and scalable web applications. Official self-employed status. Open for freelance and remote work.',
-  url: 'https://skaywhay.github.io',
-  email: 'skaywhay@gmail.com',
+  description:
+    'Websites, web apps, and scripts built with TypeScript, React, Next.js, Node.js, and Python.',
+  url: 'https://skaywhay.github.io/PortfolioSite',
+  email: 'skaymaks66@gmail.com',
   links: {
     github: 'https://github.com/skaywhay',
     telegram: 'https://t.me/SkyWhySsS',
-    email: 'mailto:skaywhay@gmail.com',
+    email: 'mailto:skaymaks66@gmail.com',
     linkedin: 'https://linkedin.com/in/skywhy',
   },
   social: {
@@ -24,27 +25,26 @@ export const navItems = [
 
 export const skills = {
   frontend: [
-    'React 18',
-    'Next.js 14',
+    'React',
+    'Next.js',
     'TypeScript',
     'Tailwind CSS',
-    'Shadcn/UI',
     'TanStack Query',
     'React Hook Form',
     'Zod',
-    'Framer Motion',
   ],
   backend: [
     'Node.js',
     'Fastify',
+    'Python',
+    'FastAPI',
+    'Flask',
     'PostgreSQL',
-    'Prisma ORM',
+    'Prisma',
     'Redis',
     'Docker',
-    'GitHub Actions',
   ],
   tools: [
-    'VS Code (Cursor)',
     'Git',
     'Linux',
     'Vercel',

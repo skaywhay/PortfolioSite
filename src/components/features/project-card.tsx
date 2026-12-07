@@ -2,136 +2,94 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ExternalLink, Github, Code } from 'lucide-react'
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/data/projects'
 import { useLanguage } from '@/context/LanguageContext'
 import { withBasePath } from '@/lib/utils'
-import { motion, useReducedMotion } from 'framer-motion'
-import { HoverLift, TapScale } from '@/components/ui/motion-primitives'
 
 interface ProjectCardProps {
   project: Project
-  index?: number
 }
 
-export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const { language, t } = useLanguage()
-  const shouldReduceMotion = useReducedMotion()
 
-  const summary =
-    language === 'ru' && project.shortDescriptionRu
-      ? project.shortDescriptionRu
-      : project.shortDescription
+  const category = language === 'ru' ? project.categoryRu : project.category
+  const description = language === 'ru' ? project.descriptionRu : project.description
+  const liveLabel =
+    project.liveLabelKey === 'releases' ? t('projects.releases') : t('projects.liveDemo')
 
   return (
-    <motion.article
-      className="h-full"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : { duration: 0.5, delay: index * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }
-      }
-    >
-      <HoverLift lift={-6} className="h-full">
-        <Card className="group h-full flex flex-col border-border/50 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 bg-card/50 backdrop-blur-sm relative overflow-hidden">
-          <div className="relative aspect-video overflow-hidden bg-muted">
-            {project.image ? (
-              <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105">
-                <Image
-                  src={withBasePath(project.image)}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
-              </div>
-            ) : (
-              <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
-                <Code className="h-12 w-12 text-primary/30" aria-hidden="true" />
-              </div>
-            )}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </div>
+    <article className="border border-border rounded-md p-5 sm:p-6 bg-card/40 hover:bg-card/80 transition-colors">
+      {project.image && (
+        <div className="relative aspect-[16/9] mb-5 overflow-hidden rounded border border-border bg-muted">
+          <Image
+            src={withBasePath(project.image)}
+            alt={project.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 760px"
+          />
+        </div>
+      )}
 
-          <CardContent className="p-5 pt-4 flex-1">
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <div className="min-w-0 flex-1">
-                <h3 className="text-lg font-semibold tracking-tight line-clamp-2 break-words transition-colors group-hover:text-primary">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{summary}</p>
-              </div>
-              {project.featured && (
-                <Badge variant="default" className="flex-shrink-0 mt-0.5 whitespace-nowrap">
-                  {t('projects.featuredBadge')}
-                </Badge>
-              )}
-            </div>
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
+          <h3 className="text-lg font-medium tracking-tight text-foreground">{project.title}</h3>
+          <span className="font-mono text-xs text-muted-foreground">{category}</span>
+        </div>
 
-            <ul className="flex flex-wrap gap-1.5 mb-4" aria-label={t('projects.tagsLabel')}>
-              {project.tags.slice(0, 5).map((tag) => (
-                <li key={tag}>
-                  <Badge
-                    variant="outline"
-                    className="text-xs border-border/50 hover:border-primary/50 hover:-translate-y-0.5 transition-all whitespace-nowrap"
-                  >
-                    {tag}
-                  </Badge>
-                </li>
-              ))}
-              {project.tags.length > 5 && (
-                <li>
-                  <Badge
-                    variant="outline"
-                    className="text-xs border-border/50 text-muted-foreground whitespace-nowrap"
-                  >
-                    +{project.tags.length - 5}
-                  </Badge>
-                </li>
-              )}
-            </ul>
-          </CardContent>
+        <div className="flex flex-wrap items-center gap-4 shrink-0 font-mono text-xs">
+          {project.liveUrl && (
+            <Link
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 py-1 text-accent hover:underline"
+            >
+              <span>
+                {liveLabel}
+                <span className="sr-only"> ({project.title})</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
+          {project.repoUrl && (
+            <Link
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 py-1 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <span>
+                {t('projects.viewCode')}
+                <span className="sr-only"> ({project.title})</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </div>
 
-          <CardFooter className="pt-0 pb-4 px-5 flex flex-wrap items-center gap-3 mt-auto">
-            {project.liveUrl && (
-              <TapScale scale={0.97}>
-                <Link
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center justify-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {t('projects.liveDemo')}
-                    <span className="sr-only"> — {project.title}</span>
-                  </span>
-                </Link>
-              </TapScale>
+      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
+        {description}
+      </p>
+
+      <ul
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted-foreground/90"
+        aria-label={t('projects.tagsLabel')}
+      >
+        {project.tags.map((tag, idx) => (
+          <li key={tag} className="inline-flex items-center gap-2">
+            {idx > 0 && (
+              <span aria-hidden="true" className="text-border">
+                /
+              </span>
             )}
-            {project.repoUrl && (
-              <TapScale scale={0.97}>
-                <Link
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center justify-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {t('projects.viewCode')}
-                    <span className="sr-only"> — {project.title}</span>
-                  </span>
-                </Link>
-              </TapScale>
-            )}
-          </CardFooter>
-        </Card>
-      </HoverLift>
-    </motion.article>
+            <span>{tag}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
   )
 }

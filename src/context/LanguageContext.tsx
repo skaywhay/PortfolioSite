@@ -1,7 +1,12 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { MotionConfig } from 'framer-motion'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
 
 import enTranslations from '@/locales/en.json'
 import ruTranslations from '@/locales/ru.json'
@@ -25,6 +30,39 @@ const translations: Record<Language, Translations> = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
+let memoryLanguage: Language | null = null
+const listeners = new Set<() => void>()
+
+function getClientLanguage(): Language {
+  if (memoryLanguage) return memoryLanguage
+  try {
+    const saved = localStorage.getItem('language')
+    if (saved === 'en' || saved === 'ru') return saved
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+  return navigator.language.slice(0, 2) === 'ru' ? 'ru' : 'en'
+}
+
+function getServerLanguage(): Language {
+  return 'en'
+}
+
+function subscribeLanguage(listener: () => void) {
+  listeners.add(listener)
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === 'language') {
+      memoryLanguage = null
+      listener()
+    }
+  }
+  window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+  }
+}
+
 function getNestedTranslation(obj: Translations, key: string): string {
   const keys = key.split('.')
   let current: Translations | string = obj
@@ -44,36 +82,24 @@ function interpolate(template: string, params?: Record<string, string>): string 
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en')
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('language')
-      if (saved === 'en' || saved === 'ru') {
-        setLanguageState(saved)
-        return
-      }
-    } catch {
-      // Ignore storage access errors in restricted contexts
-    }
-
-    const browserLang = navigator.language.slice(0, 2)
-    if (browserLang === 'ru') {
-      setLanguageState('ru')
-    }
-  }, [])
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getClientLanguage,
+    getServerLanguage
+  )
 
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang)
+    memoryLanguage = lang
     try {
       localStorage.setItem('language', lang)
     } catch {
       // Ignore storage write errors
     }
+    listeners.forEach((listener) => listener())
   }
 
   const t = (key: string, params?: Record<string, string>) => {
@@ -83,11 +109,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageContext.Provider value={{ language, setLanguage, t }}>
-        {children}
-      </LanguageContext.Provider>
-    </MotionConfig>
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
   )
 }
 

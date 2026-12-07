@@ -22,36 +22,39 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'SkyWhy — Fullstack Developer',
   description:
-    'Building fast, accessible, and scalable web applications. Official self-employed status. Open for freelance and remote work.',
+    'Websites, web apps, and automation scripts built with TypeScript, React, Next.js, Node.js, and Python.',
   keywords: [
     'Fullstack Developer',
+    'Web Development',
     'React',
     'Next.js',
     'TypeScript',
     'Node.js',
     'PostgreSQL',
-    'Portfolio',
-    'Freelance',
     'Python',
-    'Unity',
-    'GameDev',
+    'FastAPI',
+    'Scripts',
+    'Portfolio',
   ],
   authors: [{ name: 'SkyWhy' }],
   creator: 'SkyWhy',
   publisher: 'SkyWhy',
   robots: 'index, follow',
+  referrer: 'strict-origin-when-cross-origin',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
     title: 'SkyWhy — Fullstack Developer',
-    description: 'Building fast, accessible, and scalable web applications.',
-    siteName: 'SkyWhy Portfolio',
+    description:
+      'Websites, web apps, and automation scripts built with TypeScript, React, Next.js, Node.js, and Python.',
+    siteName: 'SkyWhy',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'SkyWhy — Fullstack Developer',
-    description: 'Building fast, accessible, and scalable web applications.',
+    description:
+      'Websites, web apps, and automation scripts built with TypeScript, React, Next.js, Node.js, and Python.',
   },
   icons: {
     icon: withBasePath('/favicon.svg'),
@@ -63,11 +66,24 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#0a0a0a',
+  themeColor: '#131311',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
 }
+
+const productionCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ')
 
 export default function RootLayout({
   children,
@@ -80,6 +96,11 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
       suppressHydrationWarning
     >
+      <head>
+        {process.env.NODE_ENV === 'production' && (
+          <meta httpEquiv="Content-Security-Policy" content={productionCsp} />
+        )}
+      </head>
       <body className="font-sans antialiased bg-background text-foreground">
         <a
           href="#main-content"
@@ -89,7 +110,7 @@ export default function RootLayout({
         </a>
         <LanguageProvider>
           <Header />
-          <main id="main-content" className="min-h-screen pt-16">
+          <main id="main-content" className="min-h-[calc(100vh-8rem)]">
             {children}
           </main>
           <Footer />

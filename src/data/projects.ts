@@ -1,12 +1,16 @@
 export interface Project {
   id: string
   title: string
+  category: string
+  categoryRu: string
   description: string
+  descriptionRu: string
   shortDescription: string
-  shortDescriptionRu?: string
+  shortDescriptionRu: string
   image?: string
   tags: string[]
   liveUrl?: string
+  liveLabelKey?: 'liveDemo' | 'releases'
   repoUrl?: string
   featured: boolean
   order: number
@@ -16,13 +20,17 @@ export const projects: Project[] = [
   {
     id: 'ytapp',
     title: 'YT Deck',
+    category: 'Desktop / Python',
+    categoryRu: 'Десктоп / Python',
     description:
-      'Universal media downloader & stream processor for 1800+ platforms (YouTube, VK, Rutube, TikTok, Twitch, etc.). Built with yt-dlp, FFmpeg, Python/Flask, and Material Design 3 (Material You). Features byte-range trimming, real-time FFmpeg feedback, dynamic Monet color palettes, and WebView2 desktop runtime.',
-    shortDescription: 'Universal media downloader for 1800+ platforms with Material Design 3',
-    shortDescriptionRu: 'Универсальный загрузчик медиа с 1800+ платформ в стиле Material Design 3',
-    image: '/projects/ytapp.svg',
-    tags: ['Python', 'Flask', 'yt-dlp', 'FFmpeg', 'Material Design 3', 'WebView2', 'JavaScript'],
+      'Desktop media downloader and stream processor supporting 1800+ sites via yt-dlp and FFmpeg. Includes byte-range trimming, live FFmpeg progress, Material 3 theming, and a WebView2 shell.',
+    descriptionRu:
+      'Десктопный загрузчик медиа и обработчик потоков для 1800+ сайтов на yt-dlp и FFmpeg. Есть обрезка по диапазонам, вывод прогресса FFmpeg, интерфейс в стиле Material 3 и оболочка на WebView2.',
+    shortDescription: 'Media downloader for 1800+ platforms with FFmpeg trimming and WebView2 shell',
+    shortDescriptionRu: 'Загрузчик медиа с 1800+ сайтов с обрезкой через FFmpeg и оболочкой WebView2',
+    tags: ['Python', 'Flask', 'yt-dlp', 'FFmpeg', 'WebView2', 'JavaScript'],
     liveUrl: 'https://github.com/skaywhay/ytapp/releases',
+    liveLabelKey: 'releases',
     repoUrl: 'https://github.com/skaywhay/ytapp',
     featured: true,
     order: 1,
@@ -30,11 +38,14 @@ export const projects: Project[] = [
   {
     id: 'spherum-assistant',
     title: 'Сферум.Ассистент',
+    category: 'Hackathon / VK Mini App',
+    categoryRu: 'Хакатон / VK Mini App',
     description:
-      'Web service for automating document management and extracurricular monitoring in the Сферум (VK) ecosystem. Features VK Mini App integration, server-side PDF generation (Form 095/u) with official stamps and qualified e-signatures, dynamic QR verification, RBAC with HMAC tokens, XSS/SQLi protection, rate limiting, and security headers. Built for "Идея фикс" hackathon.',
-    shortDescription: 'School document automation with VK Mini App, PDF generation, and e-signatures',
-    shortDescriptionRu: 'Автоматизация школьного документооборота: VK Mini App, PDF-генерация и ЭЦП',
-    image: '/projects/spherum.svg',
+      'School document automation service for the Sferum (VK) ecosystem built for the "Идея фикс" hackathon. Generates Form 095/u PDFs with stamps and e-signatures on the server, adds QR verification, and enforces HMAC RBAC and rate limits.',
+    descriptionRu:
+      'Сервис для автоматизации школьного документооборота в экосистеме Сферум (VK), сделан на хакатоне «Идея фикс». Генерирует справки 095/у в PDF с печатями и ЭЦП на сервере, проверяет их по QR-коду, использует HMAC RBAC и rate limiting.',
+    shortDescription: 'School document automation as a VK Mini App with server-side PDFs and QR checks',
+    shortDescriptionRu: 'VK Mini App для школьных документов с серверной генерацией PDF и QR-проверкой',
     tags: ['React 19', 'TypeScript', 'FastAPI', 'Python', 'Docker', 'VK Bridge', 'ReportLab', 'SQLite'],
     repoUrl: 'https://github.com/skaywhay/spherum-assistant',
     featured: true,
@@ -43,41 +54,34 @@ export const projects: Project[] = [
   {
     id: 'hakaton-cifrovoy-cod',
     title: 'Цифровой код: Навигатор IT-профессий',
+    category: 'Hackathon / SPA',
+    categoryRu: 'Хакатон / SPA',
     description:
-      'Interactive career guidance platform for 8-11 grade students. SPA with 6-step diagnostic quiz, weighted scoring algorithm matching 10 IT specializations, educational roadmaps, gamification (XP system, 8 interactive simulators), Cyber-ID DevCard generator (Canvas), Web Audio API synthesis, and strict 8pt design system. Built for "Цифровой код" hackathon.',
-    shortDescription: 'IT career navigator with diagnostics, gamification, and interactive simulators',
-    shortDescriptionRu: 'Навигатор IT-профессий с диагностикой, геймификацией и симуляторами',
-    image: '/projects/hakaton.svg',
-    tags: ['HTML5', 'CSS3', 'Vanilla JS', 'Canvas API', 'Web Audio API', 'LocalStorage', 'SPA'],
+      'Career guidance SPA for 8th to 11th grade students built for the "Цифровой код" hackathon. Combines a 6-step diagnostic quiz matching 10 IT tracks, roadmaps, 8 mini-simulators, Canvas Cyber-ID cards, and Web Audio synthesis.',
+    descriptionRu:
+      'SPA по профориентации для учеников 8-11 классов с хакатона «Цифровой код». Включает тест из 6 шагов с подбором по 10 IT-направлениям, дорожные карты, 8 мини-симуляторов, генератор карточек на Canvas и синтез звука через Web Audio.',
+    shortDescription: 'IT career diagnostic quiz, learning roadmaps, and 8 browser mini-simulators',
+    shortDescriptionRu: 'Профориентационный тест, дорожные карты и 8 браузерных мини-симуляторов',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Canvas API', 'Web Audio API', 'LocalStorage'],
     liveUrl: 'https://skaywhay.github.io/hakaton-cifrovoy-cod/',
+    liveLabelKey: 'liveDemo',
     repoUrl: 'https://github.com/skaywhay/hakaton-cifrovoy-cod',
     featured: true,
     order: 3,
   },
   {
-    id: 'factory-game',
-    title: 'Factory Game',
-    description:
-      'Real-time factory management simulation for NTO (National Technology Olympiad). Build production lines, manage energy, fulfill daily quotas, handle defects, and assemble complex products (gearboxes, drives, turbines). Features inflation mechanics, upgrade trees, and procedural 3D hall generation with Kenney Factory Kit. Unity/C#.',
-    shortDescription: 'Factory simulation with production lines, energy management, and assembly chains',
-    shortDescriptionRu: 'Симулятор завода: производственные линии, управление энергией и сборочные цепи',
-    image: '/projects/factory.svg',
-    tags: ['Unity', 'C#', '.NET', 'URP', 'GameDev', 'Simulation'],
-    repoUrl: 'https://github.com/skaywhay/FactoryGame',
-    featured: false,
-    order: 4,
-  },
-  {
     id: 'forewelink',
     title: 'Forewelink',
-    description: 'Simple landing page project.',
-    shortDescription: 'Landing page',
-    shortDescriptionRu: 'Лендинг-страница',
-    image: '/projects/forewelink.svg',
+    category: 'Web',
+    categoryRu: 'Веб',
+    description: 'Static landing page built with HTML, CSS, and JavaScript.',
+    descriptionRu: 'Статический лендинг на HTML, CSS и JavaScript.',
+    shortDescription: 'Static landing page',
+    shortDescriptionRu: 'Статический лендинг',
     tags: ['HTML', 'CSS', 'JavaScript'],
     repoUrl: 'https://github.com/skaywhay/forewelink',
     featured: false,
-    order: 5,
+    order: 4,
   },
 ]
 

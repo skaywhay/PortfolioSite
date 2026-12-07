@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
+import { EmailReveal } from '@/components/ui/email-reveal'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -63,12 +64,7 @@ export function ContactSection() {
                   {t('contact.contacts.email')}
                 </dt>
                 <dd>
-                  <a
-                    href={siteConfig.links.email}
-                    className="font-mono text-sm text-foreground hover:text-accent transition-colors break-all"
-                  >
-                    {siteConfig.email}
-                  </a>
+                  <EmailReveal className="text-sm text-foreground" />
                 </dd>
               </div>
 

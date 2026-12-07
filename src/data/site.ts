@@ -4,17 +4,22 @@ export const siteConfig = {
   description:
     'Websites, web apps, and scripts built with TypeScript, React, Next.js, Node.js, and Python.',
   url: 'https://skaywhay.github.io/PortfolioSite',
-  email: 'skaymaks66@gmail.com',
+  emailCodes: [
+    115, 107, 97, 121, 109, 97, 107, 115, 54, 54, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109,
+  ] as const,
   links: {
     github: 'https://github.com/skaywhay',
     telegram: 'https://t.me/SkyWhySsS',
-    email: 'mailto:skaymaks66@gmail.com',
     linkedin: 'https://linkedin.com/in/skywhy',
   },
   social: {
     github: '@skaywhay',
     telegram: '@SkyWhySsS',
   },
+}
+
+export function getContactEmail(): string {
+  return String.fromCharCode(...siteConfig.emailCodes)
 }
 
 export const navItems = [

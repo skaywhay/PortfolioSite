@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
+import { EmailReveal } from '@/components/ui/email-reveal'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -47,12 +48,7 @@ export function Hero() {
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
 
-        <a
-          href={siteConfig.links.email}
-          className="inline-flex items-center py-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
-        >
-          {siteConfig.email}
-        </a>
+        <EmailReveal className="py-2 text-sm" />
       </div>
     </section>
   )

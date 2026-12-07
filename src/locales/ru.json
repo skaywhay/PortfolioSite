@@ -46,6 +46,11 @@
       "telegram": "Telegram",
       "github": "GitHub",
       "email": "Почта"
+    },
+    "emailReveal": {
+      "show": "Показать почту",
+      "copy": "Копировать",
+      "copied": "Скопировано"
     }
   },
   "footer": {

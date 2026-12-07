@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { EmailReveal } from '@/components/ui/email-reveal'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -32,9 +33,7 @@ export function Footer() {
           >
             Telegram
           </Link>
-          <a href={siteConfig.links.email} className="hover:text-foreground transition-colors">
-            {siteConfig.email}
-          </a>
+          <EmailReveal className="text-xs" />
         </nav>
       </div>
     </footer>
